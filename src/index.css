@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Manrope", sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+}
+
+@layer base {
+  * {
+    @apply border-zinc-200 transition-colors duration-300 dark:border-zinc-800;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-[#f7f2ea] text-zinc-950 antialiased transition-colors duration-300 dark:bg-[#151618] dark:text-zinc-100;
+    background-image:
+      radial-gradient(circle at top, rgba(181, 138, 72, 0.16), transparent 28%),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.76), transparent 40%);
+  }
+
+  body.dark {
+    background-image:
+      radial-gradient(circle at top, rgba(181, 138, 72, 0.12), transparent 28%),
+      linear-gradient(135deg, rgba(36, 38, 41, 0.72), transparent 42%);
+  }
+
+  a {
+    @apply transition-colors duration-300;
+  }
+
+  button {
+    @apply cursor-pointer transition-colors duration-300;
+  }
+}
+
+@layer components {
+  .page-shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .glass-panel {
+    @apply rounded-[2rem] border border-white/60 bg-white/80 shadow-[0_24px_80px_-36px_rgba(24,24,27,0.35)] backdrop-blur-xl dark:border-zinc-700/70 dark:bg-zinc-900/78 dark:shadow-[0_24px_80px_-36px_rgba(0,0,0,0.6)];
+  }
+
+  .premium-input {
+    @apply w-full rounded-2xl border border-zinc-200 bg-white/80 px-4 py-3 text-sm text-zinc-700 outline-none transition placeholder:text-zinc-400 focus:border-zinc-950 focus:ring-2 focus:ring-zinc-950/10 dark:border-zinc-700 dark:bg-zinc-900/80 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-zinc-300 dark:focus:ring-zinc-300/10;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
